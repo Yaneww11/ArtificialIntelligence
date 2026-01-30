@@ -1,4 +1,54 @@
 import itertools
+# ================================
+# LOGICAL CONNECTIVES – TRUTH TABLES
+# T = True, F = False
+# Symbols: that represent propositions ("A", "B")
+# Connectives: that combine propositions into more complex sentences
+# Logical operators: NOT, AND, OR, IMPLICATION, BICONDITIONAL
+# Model: assignment of truth values to symbols ({"A": True, "B": False})
+# ================================
+
+# 1) NOT (¬)
+# P | ¬P
+# -------
+# T | F
+# F | T
+
+
+# 2) AND (∧)
+# P | Q | P ∧ Q
+# -------------
+# T | T | T
+# T | F | F
+# F | T | F
+# F | F | F
+
+
+# 3) OR (∨)
+# P | Q | P ∨ Q
+# -------------
+# T | T | T
+# T | F | T
+# F | T | T
+# F | F | F
+
+
+# 4) IMPLICATION (→)
+# P | Q | P → Q
+# -------------
+# T | T | T
+# T | F | F
+# F | T | T
+# F | F | T
+
+
+# 5) BICONDITIONAL (↔)
+# P | Q | P ↔ Q
+# -------------
+# T | T | T
+# T | F | F
+# F | T | F
+# F | F | T
 
 
 class Sentence():
@@ -161,6 +211,9 @@ class Or(Sentence):
         return set.union(*[disjunct.symbols() for disjunct in self.disjuncts])
 
 
+# antecedent → consequent
+# antecedent is first member of a relation
+# consequent is second member of a relation
 class Implication(Sentence):
     def __init__(self, antecedent, consequent):
         Sentence.validate(antecedent)
@@ -258,6 +311,5 @@ def model_check(knowledge, query):
 
     # Get all symbols in both knowledge and query
     symbols = set.union(knowledge.symbols(), query.symbols())
-
     # Check that knowledge entails query
     return check_all(knowledge, query, symbols, dict())

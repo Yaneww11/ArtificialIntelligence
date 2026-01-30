@@ -9,24 +9,42 @@ BKnave = Symbol("B is a Knave")
 CKnight = Symbol("C is a Knight")
 CKnave = Symbol("C is a Knave")
 
+AIsBoth = And(AKnave, AKnight)
+BothKnaves = And(AKnave, BKnave)
+BothKnights = And(AKnave, BKnave)
+
+SameKinds = Or(And(AKnight, BKnight), And(AKnave, BKnave))
+DifferentKinds = Or(And(AKnight, BKnave), And(AKnave, BKnight))
+
 # Puzzle 0
 # A says "I am both a knight and a knave."
+game_knowledge = And(
+    Biconditional(AKnight, Not(AKnave)),
+    Biconditional(BKnight, Not(BKnave)),
+    Biconditional(CKnight, Not(CKnave)),
+)
+
 knowledge0 = And(
-    # TODO
+    game_knowledge,
+    Biconditional(AKnight, AIsBoth)
 )
 
 # Puzzle 1
 # A says "We are both knaves."
 # B says nothing.
 knowledge1 = And(
-    # TODO
+    game_knowledge,
+    Implication(AKnight, BothKnaves),  # A can not be knight because it says both are knaves, but knights tell the truth
+    Implication(AKnave, Not(BothKnaves))  # If A is knave, NOT both knaves
 )
 
 # Puzzle 2
 # A says "We are the same kind."
 # B says "We are of different kinds."
 knowledge2 = And(
-    # TODO
+    game_knowledge,
+    Biconditional(AKnight, SameKinds),  # If A is knight, they are same kinds
+    Biconditional(BKnight, AKnave)
 )
 
 # Puzzle 3
@@ -34,8 +52,20 @@ knowledge2 = And(
 # B says "A said 'I am a knave'."
 # B says "C is a knave."
 # C says "A is a knight."
+
+# Key: A cannot actually say "I am a knave" (paradox), so A must have said "I am a knight"
 knowledge3 = And(
-    # TODO
+game_knowledge,
+    # B says "A said 'I am a knave'" - this is what B claims
+    # If B is knight, then A said "I am a knave"
+    # If B is knave, then A did NOT say "I am a knave"
+    Biconditional(BKnight, Biconditional(AKnight, AKnave)),
+
+    # B says "C is a knave"
+    Biconditional(BKnight, CKnave),
+
+    # C says "A is a knight"
+    Biconditional(CKnight, AKnight)
 )
 
 
